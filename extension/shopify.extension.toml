@@ -1,0 +1,27 @@
+# Example targeting config. Generate a checkout UI extension with the Shopify
+# CLI (`shopify app generate extension --template checkout_ui`), then copy
+# src/ over its src/ and merge these targeting entries into its toml.
+
+api_version = "2026-07"
+
+[[extensions]]
+name = "Cross-Sell"
+handle = "checkout-cross-sell"
+type = "ui_extension"
+# uid is assigned by the Shopify CLI when you generate/deploy — keep the one
+# from your generated extension.
+
+# Storefront API access: the offer cards query product variants and prices.
+[extensions.capabilities]
+api_access = true
+
+# Merchant-placeable cross-sell block: drag it anywhere in the Checkout
+# Editor. It renders nothing until placed.
+[[extensions.targeting]]
+module = "./src/CrossSell.jsx"
+target = "purchase.checkout.block.render"
+
+# Switch-to-subscription card, rendered under EACH order-summary line item.
+[[extensions.targeting]]
+module = "./src/SubSwitch.jsx"
+target = "purchase.checkout.cart-line-item.render-after"

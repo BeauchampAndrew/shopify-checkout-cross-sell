@@ -1,0 +1,14 @@
+{
+  "name": "checkout-cross-sell",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "preact": "^10.10.x",
+    "@shopify/ui-extensions": "2026.7.x"
+  }
+}
